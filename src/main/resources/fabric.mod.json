@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "divan-gtfo",
+	"version": "${version}",
+	"name": "Divan GTFO",
+	"description": "Client-side Fabric mod for Hypixel SkyBlock that removes Divan's Armor coating particles. Idk how about you but I'd like to see something while mining..",
+	"authors": [
+		"Yaruzoku"
+	],
+	"contact": {
+		"homepage": "https://github.com/Yaruzoku",
+		"sources": "https://github.com/Yaruzoku/Divan-GTFO",
+		"issues": "https://github.com/Yaruzoku/Divan-GTFO/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/divan-gtfo/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"yaru.divangtfo.DivanGTFO"
+		],
+		"client": [
+			"yaru.divangtfo.client.DivanGTFOClient"
+		]
+	},
+	"mixins": [
+		"divan-gtfo.mixins.json",
+		{
+			"config": "divan-gtfo.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

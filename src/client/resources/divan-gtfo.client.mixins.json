@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "yaru.divangtfo.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"DivanParticleMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
