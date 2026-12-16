@@ -12,7 +12,7 @@ import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ClientPacketListener.class)
 public class DivanParticleMixin {
@@ -28,15 +28,13 @@ public class DivanParticleMixin {
     private static final float EPSILON = 0.001f;
 
     @Inject(
-            method = "tryAddParticle",
+            method = "handleParticleEvent",
             at = @At("HEAD"),
             cancellable = true
     )
     private void divangtfo$filterParticles(
             ClientboundLevelParticlesPacket packet,
-            double x, double y, double z,
-            double xa, double ya, double za,
-            CallbackInfoReturnable<Boolean> cir
+            CallbackInfo ci
     ) {
         Minecraft minecraft = Minecraft.getInstance();
 
@@ -44,7 +42,7 @@ public class DivanParticleMixin {
             return;
         }
 
-        if (!(packet.particle() instanceof DustParticleOptions dust)) {
+        if (!(packet.getParticle() instanceof DustParticleOptions dust)) {
             return;
         }
 
@@ -65,7 +63,7 @@ public class DivanParticleMixin {
                         isClose(color.z, 0.0f);
 
         if (isWhite || isOrange) {
-            cir.setReturnValue(false);
+            ci.cancel();
         }
     }
 
